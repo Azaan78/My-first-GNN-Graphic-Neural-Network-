@@ -4,7 +4,7 @@ import math
 #Variables and constants
 '''Inputs and their weight'''
 Inp=[0.6, 0.2, 1.3, 2.4]
-w=[0.8, 0.3, -1, 1.1]
+w1=[0.8, 0.3, -1, 1.1]
 bias=0.35
 
 #Math functions
@@ -18,8 +18,8 @@ def Sigmoid(z):
     return 1 / (1 + (math.exp(-z) ) )
 
 #Neuron section
-def neuron(Inp, w, bias):
+def neuron(Inp, w1, bias):
     #Calculate sum + bias of inputs and weights
-    z=sum(x * y for x,y in zip(Inp,w)) + bias
+    z=sum(x * y for x,y in zip(Inp,w1)) + bias
     #Runs and returns sigmoid of sum value
     return Sigmoid(z)
