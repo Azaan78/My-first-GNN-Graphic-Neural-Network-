@@ -1,35 +1,64 @@
 #Imports
 from Neuron import Sigmoid, Relu, Inp
-from Layer import Layer, weights, biases
+from Layer import Layer, weights1, biases1
+
+#variable
+activation = ['relu','relu','relu','sigmoid']
+layer1 = [weights1, biases1]
+#Layer 2 variables
+w5 = [0.5, -0.3, 0.8, 0.1]
+w6 = [0.9, 0.2, -0.5, 1.0]
+w7 = [0.7, -0.6, 0.3, -0.2]
+w8 = [0.4, 0.5, -0.8, 0.9]
+weights2 = [w5, w6, w7, w8]
+biases2 = [0.2, -0.4, 0.1, 0.3]
+layer2 = [weights2, biases2]
+#Layer 3 variables
+w9 = [0.3, -0.7, 0.5, 0.9]
+w10 = [-0.2, 0.4, -0.6, 0.8]
+w11 = [0.9, -0.1, 0.2, -0.5]
+w12 = [0.1, 0.6, -0.8, 0.3]
+weights3 = [w9, w10, w11, w12]
+biases3 = [0.15, -0.25, 0.05, 0.4]
+layer3 = [weights3, biases3]
+#Layer 4 variables
+w13 = [0.2, 0.8, -0.9, 0.5]
+w14 = [-0.7, 0.3, 0.4, -0.6]
+w15 =  [0.9, -0.2, 0.1, 0.7]
+w16 =  [0.6, 0.5, -0.3, 0.2]  
+weights4 = [w13,w14,w15,w16]
+biases4 = [-0.1, 0.25, 0.35, -0.3]
+layer4= [weights4, biases4]
+
+
+hidden_layers = [layer1, layer2, layer3, layer4]
 
 #Forward propegation
-'''This is my first attempt at forward propegation, I have now decided to replace this
-function with a new attempt using the activation variable instead of a count based loop'''
-def Forward_Propegation(Inp, weights, biases):
-    current_input = Inp
-    #Looping three times for hidden layers, excluding input and ouput layers
-    count = 3
-    while count != 0:
-        #Saves a list of first layers results
-        Out_list=Layer(current_input, weights, biases)
-        print(Out_list)
-        #Loops through list of items from first layer and runs Relu function (loops one less time so final loop doesnt use Relu)
-        length = len(Out_list)-1
-        for item in range(0, length):
-            Out_list[item] = Relu(Out_list[item])
-        #Overwrites the current input with the outputs of the last layer and count decreses by 1
-        current_input = Out_list
-        count -= count
-        #Running final time without Relu function
-        Out_list=Layer(current_input, weights, biases)
-    #Once three layers of the network have passed, loop through the output list and run sigmoid
-    Out_layer = []
-    for Val in Out_list:
-        z = Sigmoid(Val)
-        Out_layer.append(z)
-    return Out_layer
+'''This is my second attempt at forward propegation, I am now using a list called activation
+this is now zipped in the layer function (which I have adapted) so with each pass we know which
+activation is required (input layer is none, hidden layers are relu and output is sigmoid)'''
 
-#Backward progegation
-def Back_Propegation():
-    loss = 0.5 * ()
-    return loss
+def Forward_Propegation(Inp, hidden_layers, activation):
+    #Initialises current input tracker
+    current_input = Inp
+    #Loops for each layer
+    for (list, bias), act in zip(hidden_layers, activation):
+        #Runs list and biase through a layer of neurons
+        z = Layer(current_input, list, bias)
+        #Runs if hidden layer
+        if act == 'relu':
+            #Passes the list from current_input through a Relu function to ensure values are larger than 0
+            for i in range (len(z)):
+                current_input[i] = Relu(z[i])
+        #Runs if output layer
+        elif act == 'sigmoid':
+            #Final layer passed through sigmoid and returns a list of sigmoid values
+            out = []
+            for item in z:
+                print(item)
+                x = Sigmoid(item)
+                out.append(x)
+            return out
+
+def Backward_Propegation():
+    
