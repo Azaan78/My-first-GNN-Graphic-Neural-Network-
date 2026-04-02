@@ -21,7 +21,7 @@ biases1 = [b1,b2,b3,b4]
 def Layer(Inp, weights, biases):
     output=[]
     #Loops through the list of weight lists and list of biases, then at each pass runs a neuron and appends to a list
-    for list,bias in zip (weights, biases):
-        out=Neuron(Inp,list,bias)
+    for weight,bias in zip (weights, biases):
+        out = Neuron(Inp,weight,bias)
         output.append(out)
     return output
