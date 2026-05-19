@@ -48,7 +48,6 @@ def Forward_Propegation(Inp, hidden_layers, activation):
     for (weights, bias), act in zip(hidden_layers, activation):
         #Runs weight and bias through a layer of neurons
         z = Layer(current_input, weights, bias)
-        print(z)
         #Runs if hidden layer
         if act == 'relu':
             #Passes the list from current_input through a Relu function to ensure values are larger than 0
@@ -61,11 +60,15 @@ def Forward_Propegation(Inp, hidden_layers, activation):
                 x = Sigmoid(item)
                 out.append(x)
             return out
+        #For validation
         elif act == 'none':
             print('No activation mentioned')
             current_input = z
 
-print(Forward_Propegation(Inp, hidden_layers, activation))
+prediction = (Forward_Propegation(Inp, hidden_layers, activation))
 
+#Back propagation
+
+'''Here I am have pause back propagation as cannot do so if there is no goal, I have now shifted to a inspired quantum GNN '''
 #def Backward_Propegation():
     
